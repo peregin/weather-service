@@ -207,7 +207,9 @@ data class ForecastWeather(
 data class CountryFeedResponse(
     val ip: String,
     val country: String,
-    val city: String?
+    val city: String? = null,
+    val subdivision: String? = null,
+    val postal: String? = null
 )
 
 @Serializable
@@ -221,7 +223,7 @@ data class CountryIso(
  * Response from location/ip endpoint
  */
 @Serializable
-data class GeoLocationResponse(val city: String, val country: String)
+data class GeoLocationResponse(val city: String, val country: String, val subdivision: String?, val postal: String?)
 
 // windy widget needs geolocation as input
 @Serializable

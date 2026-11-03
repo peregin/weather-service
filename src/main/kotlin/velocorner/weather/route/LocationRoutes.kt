@@ -35,7 +35,9 @@ fun Route.locationRoutes(repo: LocationRepo) {
                         {
                             value = GeoLocationResponse(
                                 city = "Berlin",
-                                country = "DE"
+                                country = "DE",
+                                subdivision = "BE",
+                                postal = "10115"
                             )
                         }
                     }
@@ -115,5 +117,5 @@ private suspend fun RoutingCall.respondGeoLocation() {
     val reply = CountryFeed.country(ip)
     val country = reply.country
     val city = reply.city ?: CountryUtil.code2Capital[country] ?: throw NotFoundException("country $country not found")
-    respond(GeoLocationResponse(city = city, country = country))
+    respond(GeoLocationResponse(city = city, country = country, subdivision = reply.subdivision, postal = reply.postal))
 }
